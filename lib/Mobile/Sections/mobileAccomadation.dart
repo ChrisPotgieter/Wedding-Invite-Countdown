@@ -100,23 +100,23 @@ class _MobileAccomadationState extends State<MobileAccomadation> {
               ),
 
               AddressClicker(
-                title: 'Kamma Frans',
+                title: 'Wings & Waters',
                 description: 'Amber Ave Plot 19/351 Zwavelpoort Pretoria East',
                 height: 65,
                 width: 45,
                 imagePath: 'images/darkTag.png',
-                url: 'https://www.kammafrans.co.za/',
+                url: 'https://wingsandwater.co.za/',
                 raiting: 4.6,
                 km: '10-15 km from venue',
               ),
 
               AddressClicker(
-                title: 'Wings and Water',
+                title: 'Elonda B&B',
                 description: '57 Nicklaus St, Silver Lakes Golf Estate, 0081',
                 height: 65,
                 width: 45,
                 imagePath: 'images/darkTag.png',
-                url: 'https://wingsandwater.co.za/',
+                url: 'https://www.elonda.co.za/',
                 raiting: 4.7,
                 km: '15-20 km from venue',
               ),

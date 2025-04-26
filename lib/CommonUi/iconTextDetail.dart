@@ -9,6 +9,7 @@ class IconTextDetail extends StatefulWidget {
   String title;
   String description;
   String imagePath;
+  Function? view;
   IconTextDetail({
     super.key,
     required this.description,
@@ -16,6 +17,7 @@ class IconTextDetail extends StatefulWidget {
     required this.title,
     required this.width,
     required this.imagePath,
+    this.view,
   });
 
   @override
@@ -65,6 +67,26 @@ class _IconTextDetailState extends State<IconTextDetail> {
                   color: Colors.white,
                   fontSize: mobile ? 15 : MyUtility(context).width / 105,
                   fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              Visibility(
+                visible: widget.view != null,
+                child: InkWell(
+                  onTap: () {
+                    widget.view!();
+                  },
+                  child: Text(
+                    "Go to Maps",
+                    style: GoogleFonts.playfairDisplay(
+                      color: Colors.blueAccent, // Typical link color
+                      decoration:
+                          TextDecoration
+                              .underline, // Underline to look like a link
+                      fontSize: mobile ? 15 : MyUtility(context).width / 105,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ),
             ],

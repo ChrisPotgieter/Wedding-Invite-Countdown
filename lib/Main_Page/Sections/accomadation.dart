@@ -90,7 +90,7 @@ class _AccomadationState extends State<Accomadation> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               AddressClicker(
-                title: 'Kamma Frans',
+                title: 'Wings and Water',
                 description: 'Amber Ave Plot 19/351 Zwavelpoort Pretoria East',
                 height: 65,
                 width: 45,
@@ -101,12 +101,12 @@ class _AccomadationState extends State<Accomadation> {
               ),
               SizedBox(width: MyUtility(context).width / 8),
               AddressClicker(
-                title: 'Wings and Water',
+                title: 'Elonda B&B',
                 description: '57 Nicklaus St, Silver Lakes Golf Estate, 0081',
                 height: 65,
                 width: 45,
                 imagePath: 'images/darkTag.png',
-                url: 'https://wingsandwater.co.za/',
+                url: 'https://www.elonda.co.za/',
                 raiting: 4.7,
                 km: '15-20 km from venue',
               ),

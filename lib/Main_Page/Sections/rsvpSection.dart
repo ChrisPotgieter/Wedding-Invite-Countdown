@@ -38,8 +38,13 @@ class _RsvpSectionState extends State<RsvpSection> {
   //Update rsvpValue state
   getYesRsvpValue() {
     setState(() {
-      yesValue = true;
       noValue = false;
+      if (yesValue == true) {
+        yesValue = false;
+      } else {
+        yesValue = true;
+      }
+
       rsvp.rsvpValue = true;
     });
   }
@@ -47,7 +52,12 @@ class _RsvpSectionState extends State<RsvpSection> {
   getNoRsvpValue() {
     setState(() {
       yesValue = false;
-      noValue = true;
+      if (noValue == true) {
+        noValue = false;
+      } else {
+        noValue = true;
+      }
+
       rsvp.rsvpValue = false;
     });
   }
@@ -120,7 +130,9 @@ class _RsvpSectionState extends State<RsvpSection> {
     }
   }
 
-  final Uri _url = Uri.parse("https://weddingvenuepretor.wixsite.com/weddings");
+  final Uri _url = Uri.parse(
+    "https://www.google.com/maps/place/Esperanza+Wedding+Venue/@-25.793896,28.410718,17z/data=!3m1!4b1!4m6!3m5!1s0x1e955beb7c3b8eab:0x278deb76a61effdb!8m2!3d-25.793896!4d28.410718!16s%2Fg%2F11ggr4z0xg?entry=ttu&g_ep=EgoyMDI1MDQyMy4wIKXMDSoASAFQAw%3D%3D",
+  );
   Future<void> _launchUrl() async {
     if (!await launchUrl(_url)) {
       throw Exception('Could not launch $_url');
@@ -305,18 +317,13 @@ class _RsvpSectionState extends State<RsvpSection> {
                         width: MyUtility(context).width * 0.05,
                         imagePath: 'images/time.png',
                       ),
-                      InkWell(
-                        onTap: () {
-                          _launchUrl();
-                        },
-                        child: IconTextDetail(
-                          title:
-                              'Esperanza wedding venue Pretoria, South Africa',
-                          description: 'Drive safe',
-                          height: MyUtility(context).height * 0.05,
-                          width: MyUtility(context).width * 0.05,
-                          imagePath: 'images/tag.png',
-                        ),
+                      IconTextDetail(
+                        title: 'Esperanza wedding venue Pretoria, South Africa',
+                        description: 'Drive safe',
+                        height: MyUtility(context).height * 0.05,
+                        width: MyUtility(context).width * 0.05,
+                        imagePath: 'images/tag.png',
+                        view: _launchUrl,
                       ),
                       IconTextDetail(
                         title: 'RSVP before',

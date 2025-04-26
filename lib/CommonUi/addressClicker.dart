@@ -109,25 +109,46 @@ class _AddressClickerState extends State<AddressClicker> {
                           textAlign: TextAlign.center,
                         ),
                         SizedBox(height: 8),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Text(
-                              widget.raiting.toString(),
-                              style: GoogleFonts.playfairDisplay(
-                                color: const Color.fromARGB(255, 43, 43, 43),
-                                fontSize: 15,
-                                fontWeight: FontWeight.w500,
+                        SizedBox(
+                          width:
+                              mobile
+                                  ? MyUtility(context).width / 1.9
+                                  : MyUtility(context).width / 7.5,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(10),
                               ),
+                              color: const Color.fromARGB(255, 43, 43, 43),
                             ),
-                            SizedBox(width: 8),
-                            ShinyFireflyStarsDisplay(
-                              rating: widget.raiting,
-                              totalStars: 5,
-                              size: 15,
+
+                            padding: EdgeInsets.all(5),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Text(
+                                  widget.raiting.toString(),
+                                  style: GoogleFonts.playfairDisplay(
+                                    color: const Color.fromARGB(
+                                      255,
+                                      255,
+                                      255,
+                                      255,
+                                    ),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                                SizedBox(width: 8),
+                                ShinyFireflyStarsDisplay(
+                                  rating: widget.raiting,
+                                  totalStars: 5,
+                                  size: 15,
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       ],
                     ),

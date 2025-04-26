@@ -39,8 +39,13 @@ class _MobilersvpState extends State<Mobilersvp> {
   //Update rsvpValue state
   getYesRsvpValue() {
     setState(() {
-      yesValue = true;
       noValue = false;
+      if (yesValue == true) {
+        yesValue = false;
+      } else {
+        yesValue = true;
+      }
+
       rsvp.rsvpValue = true;
     });
   }
@@ -48,7 +53,12 @@ class _MobilersvpState extends State<Mobilersvp> {
   getNoRsvpValue() {
     setState(() {
       yesValue = false;
-      noValue = true;
+      if (noValue == true) {
+        noValue = false;
+      } else {
+        noValue = true;
+      }
+
       rsvp.rsvpValue = false;
     });
   }
@@ -121,7 +131,9 @@ class _MobilersvpState extends State<Mobilersvp> {
     });
   }
 
-  final Uri _url = Uri.parse("https://weddingvenuepretor.wixsite.com/weddings");
+  final Uri _url = Uri.parse(
+    "https://www.google.com/maps/place/Esperanza+Wedding+Venue/@-25.793896,28.410718,17z/data=!3m1!4b1!4m6!3m5!1s0x1e955beb7c3b8eab:0x278deb76a61effdb!8m2!3d-25.793896!4d28.410718!16s%2Fg%2F11ggr4z0xg?entry=ttu&g_ep=EgoyMDI1MDQyMy4wIKXMDSoASAFQAw%3D%3D",
+  );
   Future<void> _launchUrl() async {
     if (!await launchUrl(_url)) {
       throw Exception('Could not launch $_url');
@@ -154,6 +166,7 @@ class _MobilersvpState extends State<Mobilersvp> {
       color: const Color.fromARGB(255, 46, 46, 46),
       child: Stack(
         children: [
+          ...List.generate(4, (index) => const FloatingFirefly()),
           Padding(
             padding: const EdgeInsets.all(15.0),
             child: Column(
@@ -192,6 +205,7 @@ class _MobilersvpState extends State<Mobilersvp> {
                   height: MyUtility(context).height * 0.08,
                   width: MyUtility(context).width * 0.08,
                   imagePath: 'images/tag.png',
+                  view: _launchUrl,
                 ),
                 SizedBox(height: 10),
                 IconTextDetail(
@@ -329,7 +343,6 @@ class _MobilersvpState extends State<Mobilersvp> {
               ],
             ),
           ),
-          ...List.generate(4, (index) => const FloatingFirefly()),
         ],
       ),
     );
